@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://bpml30bf1hp5h"]
+
+[ext_resource type="Script" uid="uid://2hpab7xoyc4b" path="res://Source/Components/Gameplay/Flaggers/IAmLevelContainer.cs" id="1_i3fi7"]
+[ext_resource type="PackedScene" uid="uid://b3p42lndlj0fr" path="res://Scenes/Levels/LevelMinigame.tscn" id="1_o8wgc"]
+[ext_resource type="Script" uid="uid://c5lwws0ad8wwk" path="res://Source/Components/Managment/EventsBusUpdaterComponent.cs" id="2_o8wgc"]
+[ext_resource type="Script" uid="uid://4e5fpbxd3o4b" path="res://Source/Components/Debug/EventsDebugComponent.cs" id="3_w20t6"]
+[ext_resource type="Script" uid="uid://bs35qfh1rwpt1" path="res://Source/Components/Managment/Managers/LevelManagerComponent.cs" id="4_aw1lf"]
+[ext_resource type="Script" uid="uid://bpuv3hn5e56hr" path="res://Source/Components/Interactive/PACInteractableDetectorComponent.cs" id="6_w20t6"]
+[ext_resource type="Script" uid="uid://cvgu8qqm0yeva" path="res://Source/Components/Interactive/Motion/PACGrabberComponent.cs" id="7_aw1lf"]
+[ext_resource type="Script" uid="uid://bmamlc5d5ma4k" path="res://Source/Components/Interactive/PACInteractorComponent.cs" id="8_5s61s"]
+[ext_resource type="Script" uid="uid://bt5qnxucqkmde" path="res://Source/Components/Control/PlayerControllerComponent.cs" id="9_7npjy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w20t6"]
+
+[node name="Main" type="Node2D" unique_id=1150890032]
+
+[node name="LevelContainer" type="Node2D" parent="." unique_id=1042150783]
+
+[node name="LevelMinigame" parent="LevelContainer" unique_id=304055332 instance=ExtResource("1_o8wgc")]
+
+[node name="IAmLevelContainer" type="Node" parent="LevelContainer" unique_id=981984821]
+script = ExtResource("1_i3fi7")
+metadata/_custom_type_script = "uid://ibxuajmlmuqn"
+
+[node name="EventsBusUpdaterComponent" type="Node" parent="." unique_id=796247971]
+script = ExtResource("2_o8wgc")
+metadata/_custom_type_script = "uid://di0gik1l4ld6y"
+
+[node name="EventsDebugComponent" type="Node" parent="." unique_id=783715852]
+script = ExtResource("3_w20t6")
+metadata/_custom_type_script = "uid://djt0xt3lp3k0f"
+
+[node name="LevelManagerComponent" type="Node" parent="." unique_id=1952588475]
+script = ExtResource("4_aw1lf")
+metadata/_custom_type_script = "uid://b34vwvsafma2g"
+
+[node name="PACInteractableDetectorComponent" type="Area2D" parent="." unique_id=400963142]
+script = ExtResource("6_w20t6")
+metadata/_custom_type_script = "uid://bpuv3hn5e56hr"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PACInteractableDetectorComponent" unique_id=2107639691]
+shape = SubResource("CircleShape2D_w20t6")
+
+[node name="PACGrabberComponent" type="Node" parent="." unique_id=294211973]
+script = ExtResource("7_aw1lf")
+followSpeed = 50.0
+metadata/_custom_type_script = "uid://cvgu8qqm0yeva"
+
+[node name="PACInteractorComponent" type="Node" parent="." unique_id=890927624]
+script = ExtResource("8_5s61s")
+metadata/_custom_type_script = "uid://bmamlc5d5ma4k"
+
+[node name="PlayerControllerComponent" type="Node" parent="." unique_id=1382679382]
+script = ExtResource("9_7npjy")
+metadata/_custom_type_script = "uid://bt5qnxucqkmde"

@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://8r4t0i20uij4"]
+
+[ext_resource type="Texture2D" uid="uid://dplmfu3p1gu86" path="res://icon.svg" id="1_tmwga"]
+[ext_resource type="Script" uid="uid://bak3an33o6nrn" path="res://Source/Components/Detection/EntityAreaComponent.cs" id="2_ehvwe"]
+[ext_resource type="Script" uid="uid://dtfxbt0mhwqok" path="res://Source/Components/Interactive/Motion/GrabableComponent.cs" id="3_2n3ve"]
+[ext_resource type="Script" uid="uid://bixm1mnbcafpw" path="res://Source/Components/Interactive/Logical/InteractableComponent.cs" id="4_v6rsi"]
+[ext_resource type="Script" uid="uid://vfn3rcew3xgs" path="res://Source/Components/Interactive/Logical/Interaction.cs" id="5_ehvwe"]
+[ext_resource type="Script" uid="uid://d07wmrv13n62r" path="res://Source/Components/Minigames/MinigameComponent.cs" id="7_v3fdj"]
+[ext_resource type="Script" uid="uid://c3me8mfj6fqkt" path="res://Source/Components/Minigames/MinigameObjectiveConsume.cs" id="8_gqkwm"]
+[ext_resource type="Script" uid="uid://bier7ya07rlsq" path="res://Source/Components/Minigames/ConsumeableComponent.cs" id="9_gqkwm"]
+[ext_resource type="Script" uid="uid://devxeci2fvx1j" path="res://Source/Components/Detection/EntityAreaDetectorComponent.cs" id="10_sb866"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_esd16"]
+size = Vector2(188.5, 163)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v3fdj"]
+radius = 67.18631
+
+[node name="MinigameDebug" type="Node2D" unique_id=7854501]
+
+[node name="MinigameComponent" type="Node2D" parent="." unique_id=1989424522]
+script = ExtResource("7_v3fdj")
+metadata/_custom_type_script = "uid://d07wmrv13n62r"
+
+[node name="MinigameObjectiveConsume" type="Node2D" parent="MinigameComponent" unique_id=758825041]
+script = ExtResource("8_gqkwm")
+metadata/_custom_type_script = "uid://c3me8mfj6fqkt"
+
+[node name="EntityAreaDetectorComponent" type="Area2D" parent="MinigameComponent/MinigameObjectiveConsume" unique_id=439998601]
+position = Vector2(930, 547)
+script = ExtResource("10_sb866")
+metadata/_custom_type_script = "uid://devxeci2fvx1j"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MinigameComponent/MinigameObjectiveConsume/EntityAreaDetectorComponent" unique_id=483295247]
+shape = SubResource("RectangleShape2D_esd16")
+
+[node name="Entity" type="Node2D" parent="MinigameComponent/MinigameObjectiveConsume" unique_id=602213692]
+position = Vector2(343, 294)
+
+[node name="Icon" type="Sprite2D" parent="MinigameComponent/MinigameObjectiveConsume/Entity" unique_id=1227176532]
+position = Vector2(0, -3)
+texture = ExtResource("1_tmwga")
+
+[node name="EntityAreaComponent" type="Area2D" parent="MinigameComponent/MinigameObjectiveConsume/Entity" unique_id=1185784065]
+script = ExtResource("2_ehvwe")
+metadata/_custom_type_script = "uid://bak3an33o6nrn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MinigameComponent/MinigameObjectiveConsume/Entity/EntityAreaComponent" unique_id=212974419]
+shape = SubResource("CircleShape2D_v3fdj")
+
+[node name="GrabableComponent" type="Node" parent="MinigameComponent/MinigameObjectiveConsume/Entity" unique_id=1628305020]
+script = ExtResource("3_2n3ve")
+weight = 0.5
+metadata/_custom_type_script = "uid://dtfxbt0mhwqok"
+
+[node name="InteractableComponent" type="Node" parent="MinigameComponent/MinigameObjectiveConsume/Entity" unique_id=1358057772]
+script = ExtResource("4_v6rsi")
+metadata/_custom_type_script = "uid://bixm1mnbcafpw"
+
+[node name="Interaction" type="Node" parent="MinigameComponent/MinigameObjectiveConsume/Entity/InteractableComponent" unique_id=956766973]
+script = ExtResource("5_ehvwe")
+label = "Explode"
+metadata/_custom_type_script = "uid://vfn3rcew3xgs"
+
+[node name="ConsumeableComponent" type="Node" parent="MinigameComponent/MinigameObjectiveConsume/Entity" unique_id=1077289843]
+script = ExtResource("9_gqkwm")
+metadata/_custom_type_script = "uid://bier7ya07rlsq"

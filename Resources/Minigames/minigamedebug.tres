@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ResourceMinigame" format=3 uid="uid://cywcl1cdgmafe"]
+
+[ext_resource type="Script" uid="uid://dqy7p3etopiwj" path="res://Source/Resources/ResourceMinigame.cs" id="1_6ivgu"]
+[ext_resource type="PackedScene" uid="uid://8r4t0i20uij4" path="res://Scenes/Minigames/MinigameDebug.tscn" id="1_dqi2q"]
+
+[resource]
+script = ExtResource("1_6ivgu")
+minigame_name = "Minigame debug"
+minigame_scene = ExtResource("1_dqi2q")
+metadata/_custom_type_script = "uid://dqy7p3etopiwj"

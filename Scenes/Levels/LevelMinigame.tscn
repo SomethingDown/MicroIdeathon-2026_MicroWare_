@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://b3p42lndlj0fr"]
+
+[ext_resource type="Script" uid="uid://cwnel1gv5h3lf" path="res://Source/Components/Gameplay/Minigames/MinigamePlaylistManager.cs" id="3_r2f83"]
+[ext_resource type="Resource" uid="uid://cywcl1cdgmafe" path="res://Resources/Minigames/minigamedebug.tres" id="4_r2f83"]
+[ext_resource type="Script" uid="uid://dqy7p3etopiwj" path="res://Source/Resources/ResourceMinigame.cs" id="4_wb3yg"]
+[ext_resource type="Script" uid="uid://cuxbh44f4b2d4" path="res://Source/Components/Managment/Managers/MinigameManagerComponent.cs" id="5_wb3yg"]
+[ext_resource type="Script" uid="uid://lxqxqoiyxt68" path="res://Source/Components/Gameplay/Flaggers/IAmMinigameContainer.cs" id="6_ev3xj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_esd16"]
+size = Vector2(744.5, 56)
+
+[node name="LevelMinigame" type="Node2D" unique_id=304055332]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=343802749]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1242038005]
+position = Vector2(607.75, 573)
+shape = SubResource("RectangleShape2D_esd16")
+
+[node name="MinigameContainer" type="Node2D" parent="." unique_id=584857878]
+
+[node name="IAmMinigameContainer" type="Node" parent="MinigameContainer" unique_id=546152187]
+script = ExtResource("6_ev3xj")
+metadata/_custom_type_script = "uid://lxqxqoiyxt68"
+
+[node name="MinigameManagerComponent" type="Node" parent="." unique_id=754070446]
+script = ExtResource("5_wb3yg")
+metadata/_custom_type_script = "uid://cuxbh44f4b2d4"
+
+[node name="MinigamePlaylistManager" type="Node" parent="." unique_id=1219466924]
+script = ExtResource("3_r2f83")
+minigames_ = Array[ExtResource("4_wb3yg")]([ExtResource("4_r2f83"), ExtResource("4_r2f83"), ExtResource("4_r2f83"), ExtResource("4_r2f83")])
+metadata/_custom_type_script = "uid://cwnel1gv5h3lf"
